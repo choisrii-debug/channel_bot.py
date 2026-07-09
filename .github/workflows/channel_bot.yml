@@ -1,0 +1,25 @@
+name: Run Channel Weather Bot Prototype
+
+on:
+  workflow_dispatch: # 수동 실행 버튼만 활성화
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: |
+          pip install requests
+
+      - name: Run Channel Bot
+        run: python channel_bot.py
+        env:
+          FIREBASE_URL: ${{ secrets.FIREBASE_URL }}
